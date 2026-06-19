@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package gateway;
+
+option go_package = "voice-clone-gateway/proto";
+
+service GatewayService {
+  rpc GetRoomStatus(RoomStatusRequest) returns (RoomStatusResponse);
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+message RoomStatusRequest {
+  string room_id = 1;
+}
+
+message RoomStatusResponse {
+  string room_id = 1;
+  bool is_active = 2;
+  int32 client_count = 3;
+  string source_language = 4;
+  string target_language = 5;
+}
+
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  string status = 1;
+  map<string, string> services = 2;
+  int64 timestamp = 3;
+}
